@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DELL 영어영문학과</title>
+<meta name="claude:search" content="대학 영어영문학과(DELL) 웹사이트. 노을빛 비행기 날개와 구름바다 사진 위에 학과 모토를 두고, 가장자리 메뉴를 누르면 비행기가 화면을 가로질러 날며 다음 쪽으로 넘어간다. 트랙 게이트, 4년 비행 경로, 해외 답사와 교환학생 항로 지도, 학과 생활을 담은 동적인 원페이지 사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<style>
+/* VOICE occasion: 전시 포스터처럼 고요하고 넓은 하늘, 그 위를 가로지르는 비행
+   IDEA 비행기 창밖의 구름바다와 항로. 메뉴를 누르면 비행기가 날아 다음 목적지(쪽)에 도착한다
+   PICTURE 화면 전체를 채우는 캔버스 하늘: 흐르는 구름 세 겹, 비행운을 남기며 지나는 비행기
+   COLOUR 하늘 파랑 #6fa6bf에서 노을 분홍 #ecbcb6, 구름 크림. 글자는 깊은 바다색 #12303f. 밤에는 같은 하늘의 밤
+   TYPE Jost(영문 표지·숫자) + Pretendard(한글)
+   LAYOUT 첫 화면 한 장: 가운데 모토, 네 가장자리에 메뉴. 다른 쪽은 하늘 위 반투명 종이 위에 내용. 600px 아래는 한 줄로 쌓음 */
+:root{color-scheme:light dark;--sky1:#5d6396;--sky2:#8e8fc0;--sky3:#d9a3a0;--sky4:#f0c2a8;--ink:light-dark(#23264a,#eef0fa);--ink2:light-dark(#4f527a,#b8bcd8);--paper:light-dark(rgba(250,248,255,.92),rgba(22,24,48,.9));--line:light-dark(rgba(35,38,74,.16),rgba(238,240,250,.16));--accent:light-dark(#c25e4a,#ffb09c);--soft:light-dark(rgba(35,38,74,.06),rgba(238,240,250,.08));--t1:light-dark(#c4553f,#ff9f8a);--t2:light-dark(#9a6a10,#f2c46d);--t3:light-dark(#1d7468,#86d6cb);--t4:light-dark(#3a55b8,#9db2ff);--en:"Jost","Avenir Next",system-ui,sans-serif;--kr:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.65 var(--kr);overflow-x:clip;word-break:keep-all;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 38%,var(--sky3) 66%,var(--sky4) 100%) fixed}
+a{color:inherit}
+button{font:inherit;color:inherit}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#3d4170}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:62% 0%;transform-origin:60% 45%;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.5%)}}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,32,70,.38) 0%,rgba(30,32,70,0) 20%,rgba(30,32,70,0) 52%,rgba(22,24,56,.66) 100%)}
+body:not(.at-home) .photo::after{background:rgba(30,32,70,.4)}
+.credit{position:absolute;right:max(3vw,12px);bottom:14px;margin:0;font-size:11px;color:rgba(255,255,255,.6)}
+.credit a{color:inherit}
+@media(prefers-reduced-motion:reduce){.photo img{animation:none}}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:20px max(4vw,16px)}
+.top{pointer-events:none}.top a,.top button{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 20px var(--en);letter-spacing:.02em}
+.logo svg{width:30px;height:30px}
+.logo span{font:500 14px var(--kr);letter-spacing:0}
+.menubtn{width:46px;height:46px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.menubtn i{display:block;width:26px;height:1.5px;background:currentColor;box-shadow:0 7px 0 currentColor}
+.menubtn:focus-visible,.edge a:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.draft{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:19;font-size:13px;color:var(--ink2);white-space:nowrap}
+.view{position:relative;z-index:2;display:none}
+.view.on{display:block}
+#home{height:100vh;height:100svh;min-height:520px}
+.hero{position:absolute;inset:0;display:grid;place-items:start center;text-align:center;padding:clamp(100px,14vh,190px) 20px 0;color:#fff;text-shadow:0 2px 28px rgba(28,30,70,.28)}
+.hero h1{margin:0;font-weight:600;font-size:clamp(28px,4.3vw,54px);line-height:1.32;letter-spacing:-.035em;word-break:keep-all}
+.hero h1 br{display:none}
+.hero h1 span{display:block}
+.hero .sub{margin:26px 0 0;font:400 13px var(--en);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.hero .sub::before{content:"";display:block;width:36px;height:1px;background:rgba(255,255,255,.6);margin:0 auto 22px}
+.hero .route{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;font:300 clamp(26px,3.4vw,40px)/1 var(--en)}
+.hero .route i{display:block;width:clamp(60px,10vw,120px);height:1px;background:#fff;position:relative}
+.hero .route i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.hero .route small{display:block;font:400 13px var(--kr);margin-top:8px;color:rgba(255,255,255,.85)}
+.edge a{position:fixed;z-index:15;color:#fff;font:500 15px var(--en);letter-spacing:.12em;text-decoration:none;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.edge a small{font:500 13px var(--kr);letter-spacing:0;color:rgba(255,255,255,.82)}
+.edge a:hover{color:#ffd6c9}
+.e-t{top:18px;left:50%;transform:translateX(-50%)}
+.e-b{bottom:18px;left:50%;transform:translateX(-50%)}
+.e-l{left:max(3vw,6px);top:70%;transform:translateY(-50%)}
+.e-r{right:max(3vw,6px);top:70%;transform:translateY(-50%)}
+body:not(.at-home) .edge{display:none}
+body:not(.at-home) .top,body:not(.at-home) .draft{position:absolute}
+.page{max-width:1120px;margin:0 auto;padding:110px max(4vw,16px) 80px}
+.sheet{background:var(--paper);border-radius:18px;padding:clamp(22px,4vw,52px)}
+.kick{font:500 15px var(--en);letter-spacing:.14em;color:var(--accent);margin:0 0 10px}
+h2{font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 8px;line-height:1.3}
+.lead{font-size:17px;color:var(--ink2);max-width:42em;margin:0 0 30px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px}
+.big{font:400 clamp(40px,5vw,58px)/1 var(--en)}
+.muted{color:var(--ink2);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.three .card b{display:block;font:500 22px var(--en);color:var(--accent)}
+.core li{list-style:none;border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;align-items:baseline;font-weight:600}
+.core{margin:0;padding:0}
+.core li span{font:400 22px var(--en);color:var(--accent);width:1.4em}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--ink);text-decoration:none;font-weight:600;background:transparent;cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+:root .btn.fill{color:light-dark(#fff,#0b1630)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:15px}
+.chip.on{background:var(--ink);color:light-dark(#fff,#0b1630);border-color:var(--ink)}
+.gate{border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .3s,background .3s}
+.gate.on{border-color:var(--c);background:var(--soft)}
+.ghead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.gno{font:300 52px/1 var(--en);color:var(--c);width:.9em}
+.gate .f{color:var(--c);font-weight:700;font-size:14px}
+.gate .to{font-size:15px;margin:0 0 12px}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mod{background:var(--soft);border-radius:10px;padding:12px}
+.mod h4{margin:0 0 4px;font-size:14px}
+.mod ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.55}
+.tag{font-size:11.5px;font-weight:700;padding:0 6px;border-radius:9px;margin-left:5px;border:1px solid currentColor;white-space:nowrap;color:var(--accent)}
+.with{font-size:13.5px;color:var(--ink2);margin:12px 0 0}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;background:transparent;cursor:pointer}
+.step b{display:block;font:400 30px/1 var(--en)}
+.step span{font-size:14px;color:var(--ink2)}
+.step.on{background:var(--ink);color:light-dark(#fff,#0b1630);border-color:var(--ink)}
+.step.on span{color:inherit;opacity:.85}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.detail ul{margin:0;padding-left:20px}
+.map{position:relative;aspect-ratio:2/1;border-radius:14px;background:var(--soft);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.pin i{width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid light-dark(#fff,#0b1630)}
+.pin.home i{background:var(--accent);width:14px;height:14px}
+.pin.dn{flex-direction:column-reverse}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}
+.sched time{font:400 24px/1 var(--en);white-space:nowrap}
+.sched span{display:block;color:var(--ink2);font-size:14px}
+.clubs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.clubs b{font:500 17px var(--en);border:1px solid var(--ink);border-radius:18px;padding:3px 14px}
+.next{display:flex;justify-content:flex-end;margin-top:26px}
+.next a{font:500 15px var(--en);letter-spacing:.1em;text-decoration:none;display:flex;gap:10px;align-items:center;padding:10px 0}
+.next a small{font:500 13px var(--kr);letter-spacing:0;color:var(--ink2)}
+#menu{position:fixed;inset:0;z-index:30;background:var(--paper);display:none;place-items:center;backdrop-filter:blur(6px)}
+#menu.on{display:grid}
+#menu ul{list-style:none;margin:0;padding:0;text-align:center}
+#menu a{display:block;padding:8px 16px;text-decoration:none;font:400 clamp(30px,5vw,48px)/1.2 var(--en);letter-spacing:.06em}
+#menu a small{display:block;font:500 14px var(--kr);letter-spacing:0;color:var(--ink2)}
+#menu a:hover{color:var(--accent)}
+#menu .x{position:absolute;top:20px;right:max(4vw,16px)}
+#trans{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;display:grid;place-items:center;background:linear-gradient(180deg,var(--sky1),var(--sky3))}
+#trans.on{pointer-events:auto}
+#trans .word{font:400 clamp(44px,9vw,120px)/1 var(--en);letter-spacing:.08em;color:light-dark(#fff,#eef1f7);text-align:center}
+#trans .word small{display:block;font:500 16px var(--kr);letter-spacing:0;margin-top:14px}
+#trans svg,#trans canvas{position:absolute;inset:0;width:100%;height:100%}
+#trans canvas{z-index:0}#trans svg{z-index:1}
+#trans .word{position:relative;z-index:2;text-shadow:0 2px 30px rgba(40,40,96,.35);will-change:transform}
+.globe{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse at 50% 45%,var(--soft),transparent 72%)}
+.globe.dragging{cursor:grabbing}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{padding-top:clamp(92px,12vh,120px)}.hero h1{font-size:clamp(26px,7.4vw,32px);line-height:1.26}.hero h1 br{display:inline}.hero h1 span+span{margin-top:.3em}.hero .sub{font-size:10.5px;letter-spacing:.14em;margin-top:16px;text-wrap:balance;max-width:260px;margin-inline:auto;line-height:1.7}.hero .sub::before{margin-bottom:14px}.photo img{object-position:60% 50%;animation:none}.credit{display:none}.three,.mods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.e-l,.e-r{top:auto;bottom:70px;transform:none}.e-l{left:16px}.e-r{right:16px}.logo span{display:none}.draft{top:76px}.sched li{grid-template-columns:minmax(0,1fr);gap:4px}.pin{font-size:11px}}
+.gate,.card,.step{transition:transform .22s ease-out,box-shadow .35s,border-color .3s,background .3s;transform-origin:50% 50%}
+.tilt{box-shadow:0 22px 44px -22px rgba(35,38,74,.42)}
+.view.on .sheet{animation:rise .85s cubic-bezier(.2,.7,.2,1) var(--rd,0s) both;transform-origin:50% 0}
+@keyframes rise{from{opacity:0;transform:perspective(1400px) rotateX(10deg) translateY(56px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on .sheet{animation:none}}
+@media(max-width:600px){.globe{aspect-ratio:1/1}}
+.crew{margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+.crew h3{margin:0}
+.crewgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0 20px}
+.crew .card{display:flex;flex-direction:column;padding:16px}
+.crew .nm{font-weight:700;font-size:18px;line-height:1.3}
+.crew .en{font:500 11px/1.4 var(--en);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:2px}
+.crew .pos{font-size:13px;font-weight:600;color:var(--accent);margin-top:10px}
+.crew .fld{font-size:13px;line-height:1.55;color:var(--ink2);margin-top:4px}
+.crew .trk{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:700;color:var(--c);text-decoration:none;line-height:1.4}
+.crew .trk small{display:block;font:600 11px/1.4 var(--en);letter-spacing:.08em;margin-bottom:1px}.crew .trk small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.crew .trk:hover{text-decoration:underline}
+@media(max-width:900px){.crewgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.crewgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="at-home">
+<div class="photo"><img src="hero-1200.jpg" srcset="hero-1200.jpg 1200w, hero-2400.jpg 2400w" sizes="100vw" alt="노을빛을 받은 비행기 날개와 그 아래 구름바다" fetchpriority="high"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top">
+<a class="logo" href="#home" aria-label="처음 화면으로"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 17h18M9 13.5l8 3.5M17 17l5-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>DELL<span>한림대학교 영어영문학과</span></a>
+<button class="menubtn" id="openmenu" aria-label="메뉴 열기" aria-expanded="false"><i></i></button>
+</header>
+
+<nav class="edge" aria-label="주 메뉴">
+<a class="e-t" href="#about">ABOUT<small>학과 소개</small></a>
+<a class="e-l" href="#tracks">TRACKS<small>네 개의 트랙</small></a>
+<a class="e-r" href="#world">WORLD<small>세계로</small></a>
+<a class="e-b" href="#roadmap">ROUTE<small>4년 항로</small></a>
+</nav>
+
+<main>
+<section class="view on" id="home" aria-label="처음 화면">
+<div class="hero"><div>
+<h1><span>어른이 되려면<br> 집을 떠나고,</span><span>나를 찾으려면<br> 세계로 떠나라!</span></h1>
+<p class="sub">Department of English Language and Literature</p>
+</div></div>
+<p class="credit">Photo · <a href="https://unsplash.com/photos/XE8WNorcEdE">Sotirios T. Kokkinos</a> / Unsplash</p>
+</section>
+
+<section class="view" id="about" aria-label="학과 소개"><div class="page"><div class="sheet">
+<p class="kick">ABOUT</p>
+<h2>영어로 여는 네 갈래의 미래</h2>
+<p class="lead">영어는 21세기 글로벌 문화의 핵심 역량입니다. 영어영문학과는 영어를 공통 기반으로 AI, 비즈니스, 인문학을 더해 네 개의 진로 트랙을 운영합니다.</p>
+<div class="three">
+<div class="card"><b>× AI</b>생성형 AI와 에듀테크로 영어 교육 자료와 콘텐츠를 설계합니다.</div>
+<div class="card"><b>× BUSINESS</b>마케팅 · 무역 · 관광 · IT 현장에서 바로 쓰는 실무 영어를 익힙니다.</div>
+<div class="card"><b>× HUMANITIES</b>문학 · 영상 · 대중문화를 읽고 비평하며 새롭게 씁니다.</div>
+</div>
+<div class="grid2">
+<div><h3>출발 전에, 영어 코어 4과목</h3><p class="muted">1–2학년 때 모두가 듣는 공통 기반입니다.</p>
+<ul class="core"><li><span>A</span>영어와 커뮤니케이션</li><li><span>B</span>영어발음과스피치</li><li><span>C</span>글로벌영미문화: 읽기와 쓰기</li><li><span>D</span>글로벌영미문화: 듣기와 말하기</li></ul></div>
+<div><h3>영어 튜토리얼</h3><p class="muted">학과가 직접 만든 AI 영어 학습 플랫폼. 영상 → 직접 해 보기 → 놀이터 → 연습 문제 → 퀴즈 · 정리.</p>
+<div class="grid4" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 16px"><div class="card"><span class="big">17</span><div class="muted">토익</div></div><div class="card"><span class="big">11</span><div class="muted">영어 회화</div></div><div class="card"><span class="big">12</span><div class="muted">영어 발음</div></div></div>
+<a class="btn" href="https://engtutorials.vercel.app/">영어 튜토리얼 열기 ↗</a>
+<p class="muted" style="margin-top:18px">취업률 59.4% → <b style="color:var(--ink)">71.4%</b> (학과 현황 집계, 2026년 3월)</p></div>
+</div>
+<div class="next"><a href="#tracks"><small>다음 목적지</small>TRACKS →</a></div>
+</div></div></section>
+
+<section class="view" id="tracks" aria-label="네 개의 트랙"><div class="page"><div class="sheet">
+<p class="kick">TRACKS · 4 GATES</p>
+<h2>네 개의 게이트, 고르는 건 나</h2>
+<p class="lead">트랙은 모듈 2개 이상, 18학점 이상을 들으면 이수합니다. 모듈은 3과목 이상입니다. 졸업요건이 아니라 스스로 고르는 길입니다.</p>
+<div class="picks" id="picks" role="group" aria-label="가고 싶은 곳으로 트랙 찾기"></div>
+<div class="grid2" id="gates"></div>
+<p class="muted" style="margin-top:16px">새 과목 = 2027 신설 · 맛보기 = 1학년 추천 · 환승 = 두 트랙에 함께 속함. 트랙 2–4 모듈 구성은 확정 전 바뀔 수 있습니다.</p>
+<div class="next"><a href="#roadmap"><small>다음 목적지</small>ROUTE →</a></div>
+</div></div></section>
+
+<section class="view" id="roadmap" aria-label="4년 항로"><div class="page"><div class="sheet">
+<p class="kick">ROUTE · 4 YEARS</p>
+<h2>4년의 항로: 탐색, 선택, 심화, 도약</h2>
+<p class="lead">학년을 누르면 비행기가 그 구간으로 날아갑니다. 학년마다 하면 좋은 일을 담은 추천 로드맵입니다.</p>
+<div class="fig"><svg id="rsvg" viewBox="0 0 1000 300" role="img" aria-label="1학년에서 4학년까지 이어지는 비행 경로">
+<path id="rpath" d="M40,260 C200,262 230,190 320,180 S500,150 560,120 S760,60 960,40" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+<path id="rdone" d="M40,260 C200,262 230,190 320,180 S500,150 560,120 S760,60 960,40" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+<g id="rdots"></g>
+<g id="rplane"><use href="#plane"/></g>
+</svg></div>
+<div class="steps" id="steps"></div>
+<div class="detail card" id="ydetail" aria-live="polite"></div>
+<div class="next"><a href="#world"><small>다음 목적지</small>WORLD →</a></div>
+</div></div></section>
+
+<section class="view" id="world" aria-label="세계로"><div class="page"><div class="sheet">
+<p class="kick">WORLD · TRANSFER</p>
+<h2>캠퍼스에서 세계로 갈아탑니다</h2>
+<p class="lead">해외 답사로 짧게, 교환학생으로 길게. 항로를 고르면 비행기가 떠납니다.</p>
+<div class="picks" id="wpicks" role="group" aria-label="항로 고르기"></div>
+<div class="globe" id="globe" role="img" aria-label="춘천에서 해외 답사지와 교환학생 대학으로 이어지는 항로를 보여 주는 지구본"><canvas id="gcv"></canvas><span class="probe" id="probe"></span></div>
+<p class="muted" style="margin:8px 0 18px">지구본은 옆으로 끌어서 돌려 볼 수 있습니다. 위치는 대략적인 항로 표시입니다.</p>
+<div class="card" id="wdetail" aria-live="polite"></div>
+<div class="next"><a href="#life"><small>다음 목적지</small>ON BOARD →</a></div>
+</div></div></section>
+
+<section class="view" id="life" aria-label="학과 생활과 상담"><div class="page"><div class="sheet">
+<p class="kick">ON BOARD</p>
+<h2>한 해 동안 함께 떠나는 일들</h2>
+<div class="grid2">
+<div><ol class="sched">
+<li><time>3월</time><div><b>신입생 OT</b><span>첫 탑승 안내</span></div></li>
+<li><time>4–5월</time><div><b>연합 MT</b></div></li>
+<li><time>학기 중</time><div><b>동문특강</b><span>먼저 도착한 선배들의 이야기</span></div></li>
+<li><time>방학</time><div><b>해외 답사 · 교환학생</b></div></li>
+<li><time>11월</time><div><b>학술제</b><span>AI 활용 공모전 시상, 영어 팝송 경연</span></div></li>
+<li><time>12월</time><div><b>영문인의 날</b></div></li>
+</ol>
+<div class="clubs" aria-label="학과 동아리"><b>DELL</b><b>Insight</b><b>Duddenly</b></div></div>
+<div><h3>당신의 항로가 궁금하다면</h3><p class="muted">트랙이나 진로가 고민되면 언제든 지도교수 연구실 문을 두드려 주세요.</p>
+<div class="card" style="margin:14px 0"><div class="muted">행정실</div><span class="big" style="font-size:34px;white-space:nowrap">033-248-1530</span></div>
+<a class="btn" href="https://cec.hallym.ac.kr/sites/dell/index.do">지금 학과 홈페이지 ↗</a>
+<p class="muted" style="margin-top:22px">DELL · Department of English Language and Literature.<br>교과과정은 2027학년도 확정안입니다.<br>첫 화면 사진: Sotirios T. Kokkinos, Unsplash 라이선스.</p></div>
+</div>
+<div class="crew" aria-labelledby="crewh">
+<p class="kick">CREW · 교수진</p>
+<h3 id="crewh">함께 비행하는 교수진</h3>
+<div class="crewgrid"><div class="card"><span class="nm">김용수</span><span class="en">Yongsoo Kim</span><span class="pos">교수</span><span class="fld">디지털인문학 · 미국문학 · 정신분석 · 영화</span><a class="trk" href="#tracks" style="--c:var(--t3)"><small>트랙 3</small>디지털영문콘텐츠</a></div><div class="card"><span class="nm">육청민</span><span class="en">Cheongmin Yook</span><span class="pos">교수</span><span class="fld">영어교육 · 응용언어학</span><a class="trk" href="#tracks" style="--c:var(--t1)"><small>트랙 1</small>융합영어교육전문가</a></div><div class="card"><span class="nm">한경민</span><span class="en">Kyoung-min Han</span><span class="pos">교수</span><span class="fld">낭만주의 시 · 영미문학</span><a class="trk" href="#tracks" style="--c:var(--t4)"><small>트랙 4</small>영미문학·인문교양</a></div><div class="card"><span class="nm">한수미</span><span class="en">Sumi Han</span><span class="pos">부교수</span><span class="fld">응용언어학 · 언어평가 · 코퍼스언어학 · 전산언어학 · 연구방법론(통계학)</span><a class="trk" href="#tracks" style="--c:var(--t2)"><small>트랙 2</small>글로벌비즈니스영어</a></div><div class="card"><span class="nm">Ivan Canadas</span><span class="pos">교수</span><span class="fld">셰익스피어 · 영미 희곡</span></div></div>
+<a class="btn" href="https://cec.hallym.ac.kr/dell/2400/subview.do?enc=Zm5jdDF8QEB8JTJGcHJvZkluZm8lMkZkZWxsJTJGOSUyRmxpc3QuZG8lM0ZmaW5kVHlwZSUzRCVFQSVCNSU5MCVFQyU4OCU5OCUyNg%3D%3D">교수 소개 자세히 보기 ↗</a>
+</div>
+<div class="next"><a href="#home"><small>집으로</small>HOME →</a></div>
+</div></div></section>
+</main>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="메뉴">
+<button class="menubtn x" id="closemenu" aria-label="메뉴 닫기"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<ul>
+<li><a href="#home">HOME<small>처음 화면</small></a></li>
+<li><a href="#about">ABOUT<small>학과 소개 · 영어 코어 · 튜토리얼</small></a></li>
+<li><a href="#tracks">TRACKS<small>네 개의 트랙</small></a></li>
+<li><a href="#roadmap">ROUTE<small>4년 항로</small></a></li>
+<li><a href="#world">WORLD<small>해외 답사 · 교환학생</small></a></li>
+<li><a href="#life">ON BOARD<small>학과 생활 · 상담 · 교수진</small></a></li>
+</ul>
+</div>
+
+<div id="trans" aria-hidden="true">
+<canvas id="tcv"></canvas>
+<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><path id="tline" d="M-60,540 C300,520 600,440 1060,300" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/></svg>
+<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><g id="tplane"><use href="#plane" transform="scale(1.3)"/></g></svg>
+<div class="word" id="tword"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="plane"><path fill="light-dark(#12303f,#eef1f7)" style="fill:var(--ink)" d="M-22,0 C-21,-3 -14,-3.2 -8,-3.2 L14,-3.2 C21,-3 24,-1.4 25,0 C24,1.4 21,3 14,3.2 L-8,3.2 C-14,3.2 -21,3 -22,0Z M2,-1 L-9,-15 L-4,-15 L10,-1Z M2,1 L-9,15 L-4,15 L10,1Z M-15,-1 L-22,-9 L-18.5,-9 L-11,-1Z M-15,1 L-22,9 L-18.5,9 L-11,1Z"/></g>
+</defs></svg>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FLY=11;
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+
+/* sky */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1,layers=[],trail=[],plane={t:0};
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const night=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function sprite(w,h,col,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const r=rnd(seed);for(let i=0;i<46;i++){const x=w*(.12+.76*r()),y=h*(.38+.4*r()),rad=h*(.18+.28*r());const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,col+'ee');gr.addColorStop(.55,col+'88');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}return c}
+function build(){return;const n=night();const cols=n?['#6b5f86','#8b7a99','#a99bb3']:['#f2c7c0','#f7dcd4','#fff8f2'];layers=[{y:.56,s:.55,v:6,a:.75,col:cols[0]},{y:.7,s:.85,v:12,a:.85,col:cols[1]},{y:.86,s:1.25,v:22,a:.95,col:cols[2]}].map((L,li)=>{const sw=Math.round(520*L.s),sh=Math.round(200*L.s);const sp=[0,1,2].map(k=>sprite(sw,sh,L.col,(li+1)*97+k*31));const items=[];const count=Math.ceil(W/(sw*.55))+2;for(let i=0;i<count;i++)items.push({x:i*sw*.55-sw*.3,dy:(Math.sin(i*2.3+li)*.03),k:i%3});return{...L,sw,sh,sp,items}})}
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);build()}
+let stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r()*.5,r()*1.3+.3])}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;cx.clearRect(0,0,W,H);drawPlane(now,dt,document.body.classList.contains('at-home'));requestAnimationFrame(frame)}
+function drawPlane(now,dt,home){if(!home||RM){trail.length=0;return}plane.t+=dt/FLY;if(plane.t>1.15){plane.t=0;trail.length=0}const t=plane.t;const x=-80+t*(W+160),y=H*(.86-.12*t)+Math.sin(t*6)*4;const ang=Math.atan2(-.12*H,(W+160));trail.push([x-22*Math.cos(ang),y-22*Math.sin(ang)]);if(trail.length>160)trail.shift();
+cx.lineCap='round';for(let i=1;i<trail.length;i++){cx.strokeStyle=`rgba(255,255,255,${(i/trail.length)*.7})`;cx.lineWidth=1+2.2*(i/trail.length);cx.beginPath();cx.moveTo(trail[i-1][0],trail[i-1][1]);cx.lineTo(trail[i][0],trail[i][1]);cx.stroke()}
+cx.save();cx.translate(x,y);cx.rotate(ang);cx.scale(.75,.75);cx.fillStyle='rgba(255,255,255,.9)';cx.fill(PP);cx.restore()}
+const PP=new Path2D(document.querySelector('#plane path').getAttribute('d'));
+const V=()=>Math.hypot(W+160,.12*H)/FLY;
+size();addEventListener('resize',size);requestAnimationFrame(frame);
+new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);
+
+/* data */
+const T=[
+{id:'t1',c:'--t1',g:'1',name:'융합영어교육전문가',f:'영어 × AI',to:'영어교사 · 영어강사 · 에듀테크 기획자',pick:'가르치고 싶어요',mods:[['영어교육과 AI',['영어지도법','AI결합영어교육자료설계와개발','아동문학과영어교육|맛보기','스토리텔링기반영어교육']],['AI콘텐츠크리에이터',['영어와 커뮤니케이션','생성형AI와영미문학|맛보기','영어권 문화 트렌드|환승']]],w:'AI융합 · AI에듀테크 · 디지털인문예술'},
+{id:'t2',c:'--t2',g:'2',name:'글로벌비즈니스영어',f:'영어 × 비즈니스',to:'글로벌기업 · 마케팅 · 국제기구',pick:'세계 시장에서 일하고 싶어요',mods:[['글로벌비즈니스영어',['취업실무영어','글로벌무역마케팅영어|새 과목','글로벌 IT투자영어|새 과목']],['글로벌 K 콘텐츠',['지역이야기, 세계와의 소통','한국어와영어','글로벌문화관광영어|새 과목','아동영문학과공연']]],w:'경영 · 광고홍보 · 융합관광경영 · MICE기획경영 · 국어국문'},
+{id:'t3',c:'--t3',g:'3',name:'디지털영문콘텐츠',f:'영어 × AI × 문학',to:'통번역가 · 콘텐츠·미디어 · 디지털마케팅',pick:'콘텐츠를 만들고 옮기고 싶어요',mods:[['영어권 영상·콘텐츠 제작',['아동영문학창작','영미문학과영상','영어 드라마','세계영화와예술']],['영어권 미디어·문화 분석',['키워드로읽는문화','영어권 대중문화|새 과목','영미대중소설|맛보기','영어권 문화 트렌드|환승']]],w:'디지털인문예술 · 미디어'},
+{id:'t4',c:'--t4',g:'4',name:'영미문학·인문교양',f:'영어 × 인문학',to:'공무원 · 외교 · 공공기관 · 교사',pick:'사람과 사회를 깊이 읽고 싶어요',mods:[['영미권 문학',['영문학입문','영시산책','셰익스피어와르네상스문학','미국문학의 흐름','영국문학의 흐름']],['사회적 아젠다',['문학과여성','문학과 정의|새 과목','문학과 테크놀로지|새 과목']]],w:'국문 · 철학 · 자유교양전공'}];
+document.getElementById('gates').innerHTML=T.map(t=>`<article class="gate" id="g-${t.id}" style="--c:var(${t.c})"><div class="ghead"><span class="gno">${t.g}</span><div><h3 style="margin:0">${t.name}</h3><div class="f">${t.f}</div></div></div><p class="to"><b>행선지</b> ${t.to}</p><div class="mods">${t.mods.map(m=>`<div class="mod"><h4>${m[0]}</h4><ul>${m[1].map(c=>{const[a,k]=c.split('|');return`<li>${a}${k?`<span class="tag">${k}</span>`:''}</li>`}).join('')}</ul></div>`).join('')}</div><p class="with">함께하면 좋은 전공: ${t.w}</p></article>`).join('');
+const picks=document.getElementById('picks');
+picks.innerHTML=T.map(t=>`<button class="chip" type="button" data-id="${t.id}" aria-pressed="false">${t.pick}</button>`).join('');
+picks.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;picks.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});document.querySelectorAll('.gate').forEach(g=>g.classList.toggle('on',g.id==='g-'+b.dataset.id));document.getElementById('g-'+b.dataset.id).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+
+/* roadmap */
+const Y=[{y:'1학년',s:'탐색',h:'둘러보기',f:.1,l:['영어 코어 시작','맛보기 3과목: 생성형AI와영미문학 · 아동문학과영어교육 · 영미대중소설','지도교수 첫 상담']},{y:'2학년',s:'선택',h:'노선 고르기',f:.38,l:['영어 코어 완성','트랙 고르기','복수전공 설계','교환학생 지원 시작 (2학년부터)']},{y:'3학년',s:'심화',h:'깊이 들어가기',f:.66,l:['트랙 모듈 1 이수','3–4학년 심화 과목 시작','해외 답사 · 교환학생']},{y:'4학년',s:'도약',h:'세계로 나가기',f:.97,l:['모듈 2 완성, 트랙 이수','현장 실습 · 인턴십','취업실무영어로 면접 · 이력서 준비']}];
+const rp=document.getElementById('rpath'),rd=document.getElementById('rdone'),RL=rp.getTotalLength(),rpl=document.getElementById('rplane');
+rd.style.strokeDasharray=RL;rd.style.strokeDashoffset=RL;
+document.getElementById('rdots').innerHTML=Y.map(o=>{const p=rp.getPointAtLength(RL*o.f);return`<circle cx="${p.x}" cy="${p.y}" r="7" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.5"/>`}).join('');
+const steps=document.getElementById('steps');
+steps.innerHTML=Y.map((o,i)=>`<button class="step" type="button" data-i="${i}"><b>${i+1}</b><span>${o.y} · ${o.s}</span></button>`).join('');
+let rcur=0,ranim=0;
+const place=(el,path,len)=>{const L=path.getTotalLength();const a=path.getPointAtLength(Math.max(0,Math.min(L,len))),b=path.getPointAtLength(Math.max(0,Math.min(L,len+2)));el.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*57.3}) scale(1.6)`)};
+function fly(to,dur,cb){cancelAnimationFrame(ranim);const from=rcur,t0=performance.now();if(RM||dur===0){rcur=to;cb(to);return}const st=n=>{const k=Math.min(1,(n-t0)/dur),e=k;rcur=from+(to-from)*e;cb(rcur);if(k<1)ranim=requestAnimationFrame(st)};ranim=requestAnimationFrame(st)}
+function year(i,anim){steps.querySelectorAll('.step').forEach((b,k)=>b.classList.toggle('on',k===i));const o=Y[i];document.getElementById('ydetail').innerHTML=`<div><p class="kick" style="margin:0 0 4px">${o.y.replace('학년','')} · ${o.s}</p><h3>${o.y}, ${o.h}</h3></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;fly(RL*o.f,anim?Math.abs(RL*o.f-rcur)*document.getElementById('rsvg').getBoundingClientRect().width/1000/V()*1000:0,v=>{place(rpl,rp,v);rd.style.strokeDashoffset=RL-v})}
+steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)year(+b.dataset.i,true)});
+
+/* world: 3D globe */
+const D2R=Math.PI/180;
+const vec=(lon,lat)=>{lon*=D2R;lat*=D2R;const c=Math.cos(lat);return[c*Math.cos(lon),c*Math.sin(lon),Math.sin(lat)]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const LAND=(()=>{const b=atob('AAAAAAAAACQAAMA/AAAA7sOAAADwPwQAAABA/wAAAgCADH4AEB4CAATAHwAEDwAAsBn8AID0PwEBwHz4w////3sAvnVg/AE40P//R/7//////0ABAAAA+P//////DwoIAAAA/f//////HxEAAAAAQPz/vzAcCHD//////z/8//9BgAEA5///////H/j+/4MDBAC8///////3AA7+/8AFAAB8//////+zAMDA/x/4AAAQjP//////wAAgAP//8AMAQDj//////wccAALA///9AwCggP//////H2AAAAD8/9//AAA8////////PzAAAADw/3//AQDA/f///////w8CAAAA/v//JwAAAP////////8XAAAAAPD//38GAAD+/////////wMAAAAA+P//PwwAAPz/////////AwAAAACA////HwAAAP8/ff7/////AAAAAACA////BQAAAP7+4Pz/////RwAAAAAA+P//HwAAAPBxPnD8/////zAAAAAAAPD//z8AAADAB/Lc5/////8HAQAAAAAA/v//AwAAAPAgyP/z////vwIBAAAAAAD4//8PAAAAwAfI/p//////MRAAAAAAAAD///8BAAAAwHwA9///////MwwAAAAAAAD+//8DAAAAAP0Bof//////D3kAAAAAAACA//8fAAAAAOB/AOD//////w8aAAAAAAAAAP7/HwAAAADg/8fA//////9/EAAAAAAAAADQ//8AAAAAAP7//////////w8AAAAAAAAAAPB/wAAAAAAA/////fP/////HwAAAAAAAAAAYP8AAwAAAAD+///fP///////AAAAAAAAAAAA6A9AAQAAAMD////3H/7///8/AAAAAAAAAAAAyA+AAAAAAMD////PPwH///9/AQAAAAAAAAAAAD4AAAAAAAD+/////H/g////EwAAAAAAAAAAAIAPgAEAAADA////f/4f8P/+PwAAAAAAAAAAAADADwMDAAAAwP/////8H8B//AcAAAAAAAAAAAAAAD4HYAAAAAD/////8z8A/8CfAAAAAAAAAAAAAADAPwAAAAAA8P///3/+A+AH+AcIAAAAAAAAAAAAAEB/AAAAAAD8////Pz8A8AD4AwYAAAAAAAAAAAAAAH4AAAAAAP7///9/DwDgAPAHCAAAAAAAAAAAAAAA4AAAAAAA+P////8HAIADwB8QAAAAAAAAAAAAAAAAAw8AAADA/////x8DABwAckAHAAAAAAAAAAAAAAAw2A8AAAD4/////z8AgAEgBCQAAAAAAAAAAAAAAADQ/wcAAAD+/////wcAgAAIADgAAAAAAAAAAAAAAADg/wMAAAD//////wEAIAAEIAwAAAAAAAAAAAAAAAD4/w8AAAA//P//fwAAAEAGOAAAAAAAAAAAAAAAAAD8/w8AAAAA8P//HwAAAEADDgAAAAAAAAAAAAAAAAD//wcAAAAA+P//BwAAAMCCDwAAAAAAAAAAAAAAAAD//wcAAAAA+P//AwAAAIDD5wQAAAAAAAAAAAAAAID//z8AAAAA+P//AQAAAADDRzQAAAAAAAAAAAAAAID//38AAAAA+P//AAAAAADHN2ADAAAAAAAAAAAAAID///8HAAAA8P9/AAAAAAAHIOAfAAAAAAAAAAAAAMD///8PAAAA+P8fAAAAAAACAIAPAAAAAAAAAAAAAOD///8HAAAA/P8PAAAAAAALAMAHAgAAAAAAAAAAAPD///8BAAAA/v8DAAAAAAAOAHgCAgAAAAAAAAAAAPz//z8AAADA//8AAAAAAACQAIAAAAAAAAAAAAAAgP///wEAAAD8/w8AAAAAAAAAQAAAAAAAAAAAAAAA/P//BwAAAPD/PwAAAAAAAAAeAQAAAAAAAAAAAADw//8PAAAA4P//MAAAAAAAgB4GAAAAAAAAAAAAAMD//x8AAADg/38YAAAAAADgHwcAAAAAAAAAAAAAwP//BwAAAPj/jwcAAAAAAP7vAAAAAAAAAAAAAAD4/38AAACA/z94AAAAAADw/w8AAAAAAAAAAAAAwP//AAAAAPx/4AAAAAAA+P8/AAEAAAAAAAAAAMD//wAAAAD8f3AAAAAAAP7/PwABAAAAAAAAAADw/w8AAAAA/x8cAAAAAOD//w8AAAAAAAAAAAAA/z8AAAAA8P/AAAAAAAD//38AAAAAAAAAAAAA/n8AAAAA8H8AAAAAAID//38AAAAAAAAAAACA/w8AAAAA/A8AAAAAAPD//wcAAAAAAAAAAAD8fwAAAADgPwAAAAAAwP//HwAAAAAAAAAAAPw/AAAAAOAPAAAAAADg//8HAAAAAAAAAACA/wMAAAAA/AAAAAAAAH74PwAAAAAAAAAAAP4HAAAAAHgAAAAAAAA+0B8AAAAAAAAAAAD/AAAAAAAAAAAAAAAAAP4BIAAAAAAAAAD8BwAAAAAAAAAAAAAAAPABQAAAAAAAAAD+AQAAAAAAAAAAAAAAAAoADAAAAAAAAPADAAAAAAAAAAAAAAAAAAAYAAAAAAAA+AAAAAAAAAAAAAAAAAADwAAAAAAAAMAHAAAAAAAAAAAAAAAAAkAAAAAAAADwAQAAAAAAAAAAAAAAAAADAAAAAACAAwAAAAAAAAAAAAAAAIABAAAAAADgAQAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAABwDAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAABAAAAAAAAAIAAAAAAAAQAAgAHQvAAAAAAAAAAAf/7/AwAAABgAAPjn//8AAAAwAPL/+///AAACAfj///9/AJA/gP////8A/w/w////A/8P+P////B/6P//f+Df/P//8N///8P//38CAAAAAAAA'),out=[],ST=1.5,N=240;let k=0;for(let lat=90-ST/2;lat>-90;lat-=ST){const n=Math.max(1,Math.round(N*Math.cos(lat*D2R)));for(let i=0;i<n;i++,k++)if(b.charCodeAt(k>>3)>>(k&7)&1)out.push(vec(-180+(i+.5)*360/n,lat))}return out})();
+const HOMEL=[127.7,37.9];
+const R=[{id:'sg',name:'싱가포르',tab:'2025 해외 답사',ll:[103.8,1.3],h:'해외 답사 · 싱가포르',l:['2025년 8월 25–29일','싱가포르국립대학교(NUS) 방문','L-HUSS 해외 답사']},{id:'ca',name:'중앙아시아',tab:'2026 해외 답사',ll:[69.3,41.3],h:'해외 답사 · 중앙아시아',l:['2026년 6월 23–28일','우즈베키스탄 · 카자흐스탄','L-HUSS 해외 답사']},{id:'eu',name:'유럽',tab:'교환학생',ll:[10,50],h:'교환학생 · 협정대학 54곳',l:['27개 국가 · 지역 (이번 학기 모집 기준), 이 가운데 42곳은 영어 성적으로 지원','유럽 23곳 중 19곳은 TOEIC 785–800점으로 지원 가능','2학년부터, 평점 3.0 이상, 공인 어학 성적']}];
+const gwrap=document.getElementById('globe'),gcv=document.getElementById('gcv'),gx=gcv.getContext('2d'),probe=document.getElementById('probe'),wpicks=document.getElementById('wpicks');
+const colOf=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let GW=0,GH=0,GR=0,gcx=0,gcy=0,gsel=null,gpts=[],gp=0,ganim=0;const cam={lon:105,lat:28};
+function gsize(){const cw=gwrap.clientWidth,ch=gwrap.clientHeight;if(!cw)return;const d=Math.min(devicePixelRatio||1,2);GW=cw;GH=ch;gcv.width=Math.round(GW*d);gcv.height=Math.round(GH*d);gx.setTransform(d,0,0,d,0,0);GR=Math.min(GW,GH)*.41;gcx=GW/2;gcy=GH/2+GH*.03}
+function basis(){const l=cam.lon*D2R,p=cam.lat*D2R;return{c:[Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)],e:[-Math.sin(l),Math.cos(l),0],n:[-Math.sin(p)*Math.cos(l),-Math.sin(p)*Math.sin(l),Math.cos(p)]}}
+const proj=(v,B)=>[gcx+GR*dot(v,B.e),gcy-GR*dot(v,B.n),dot(v,B.c)];
+const seen=q=>q[2]>0||Math.hypot(q[0]-gcx,q[1]-gcy)>GR*1.002;
+function arcPts(a,b,m=80){const A=vec(...a),Bv=vec(...b),om=Math.acos(Math.max(-1,Math.min(1,dot(A,Bv)))),sn=Math.sin(om),pts=[];for(let i=0;i<=m;i++){const t=i/m,k1=Math.sin((1-t)*om)/sn,k2=Math.sin(t*om)/sn,h=1+Math.sin(Math.PI*t)*om*.2;pts.push([(k1*A[0]+k2*Bv[0])*h,(k1*A[1]+k2*Bv[1])*h,(k1*A[2]+k2*Bv[2])*h])}return pts}
+function gdraw(){if(!GW)return;const nt=night(),B=basis(),ink=colOf('--ink'),acc=colOf('--accent');gx.clearRect(0,0,GW,GH);
+let g=gx.createRadialGradient(gcx,gcy,GR*.92,gcx,gcy,GR*1.28);g.addColorStop(0,nt?'rgba(150,160,255,.28)':'rgba(255,170,150,.38)');g.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=g;gx.beginPath();gx.arc(gcx,gcy,GR*1.28,0,7);gx.fill();
+g=gx.createRadialGradient(gcx-GR*.38,gcy-GR*.42,GR*.08,gcx,gcy,GR);g.addColorStop(0,nt?'#3d4180':'#fffaff');g.addColorStop(1,nt?'#141636':'#c3bde3');gx.fillStyle=g;gx.beginPath();gx.arc(gcx,gcy,GR,0,7);gx.fill();
+const rgb=ink.match(/[\d.]+/g).slice(0,3).join(','),bk=[[],[],[],[],[],[]];
+for(const v of LAND){const d=dot(v,B.c);if(d<=.02)continue;bk[Math.min(5,Math.floor(d*6))].push(gcx+GR*dot(v,B.e),gcy-GR*dot(v,B.n))}
+bk.forEach((a,i)=>{const d=(i+.5)/6,sz=(.7+1.3*d)*Math.max(1,GR/220);gx.fillStyle=`rgba(${rgb},${(.16+.6*d).toFixed(2)})`;for(let j=0;j<a.length;j+=2)gx.fillRect(a[j]-sz/2,a[j+1]-sz/2,sz,sz)});
+gx.strokeStyle=nt?'rgba(238,240,250,.18)':'rgba(35,38,74,.14)';gx.lineWidth=1;gx.beginPath();gx.arc(gcx,gcy,GR,0,7);gx.stroke();
+if(gsel){const Q=gpts.map(v=>proj(v,B)),cut=Math.round(gp*(Q.length-1));gx.lineCap='round';
+for(let i=1;i<Q.length;i++){if(!seen(Q[i])||!seen(Q[i-1]))continue;const done=i<=cut;gx.strokeStyle=acc;gx.globalAlpha=done?1:.55;gx.lineWidth=done?2.6:2;gx.setLineDash(done?[]:[5,6]);gx.beginPath();gx.moveTo(Q[i-1][0],Q[i-1][1]);gx.lineTo(Q[i][0],Q[i][1]);gx.stroke()}gx.setLineDash([]);gx.globalAlpha=1;
+const f=gp*(Q.length-1),i0=Math.min(Q.length-2,Math.floor(f)),u=f-i0,a=Q[i0],b2=Q[i0+1];if(seen(a)){const x=a[0]+(b2[0]-a[0])*u,y=a[1]+(b2[1]-a[1])*u;gx.save();gx.translate(x,y);gx.rotate(Math.atan2(b2[1]-a[1],b2[0]-a[0]));const ps=Math.max(.8,Math.min(1.25,GR/200));gx.scale(ps,ps);gx.fillStyle=ink;gx.shadowColor='rgba(20,20,60,.35)';gx.shadowBlur=8;gx.shadowOffsetY=4;gx.fill(PP);gx.restore()}}
+const pins=[{ll:HOMEL,name:'춘천',home:1},...R.map(r=>({ll:r.ll,name:r.name,on:gsel&&gsel.id===r.id}))];
+gx.font='700 12px '+getComputedStyle(document.body).fontFamily;gx.textAlign='center';
+for(const p of pins){const q=proj(vec(...p.ll),B);if(q[2]<=.05)continue;gx.globalAlpha=Math.min(1,q[2]*2.5);gx.beginPath();gx.arc(q[0],q[1],p.home?5.5:4,0,7);gx.fillStyle=p.home?acc:ink;gx.fill();gx.lineWidth=2;gx.strokeStyle=nt?'#141636':'#fff';gx.stroke();
+gx.fillStyle=ink;gx.globalAlpha*=p.home||p.on?1:.65;const ty=p.home?q[1]-12:q[1]+19;gx.lineWidth=3;gx.strokeStyle=nt?'rgba(20,22,54,.85)':'rgba(255,255,255,.85)';gx.strokeText(p.name,q[0],ty);gx.fillText(p.name,q[0],ty)}gx.globalAlpha=1}
+function flyArc(){const B=basis();let L=0;const Q=gpts.map(v=>proj(v,B));for(let i=1;i<Q.length;i++)L+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);const dur=L*.88/V()*1000,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/dur);gp=.88*k;gdraw();if(k<1)ganim=requestAnimationFrame(st);else ganim=0};ganim=requestAnimationFrame(st)}
+function route(id,anim){const r=R.find(x=>x.id===id);wpicks.querySelectorAll('button').forEach(b=>{const on=b.dataset.id===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.getElementById('wdetail').innerHTML=`<h3>${r.h}</h3><ul style="margin:0;padding-left:20px">${r.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+gsize();gsel=r;gpts=arcPts(HOMEL,r.ll);cancelAnimationFrame(ganim);ganim=0;const A=vec(...HOMEL),Bv=vec(...r.ll),m=[A[0]+Bv[0],A[1]+Bv[1],A[2]+Bv[2]],ml=Math.hypot(...m),tl=Math.atan2(m[1],m[0])/D2R,tp=Math.asin(m[2]/ml)/D2R*.6+6;
+if(RM||!anim){cam.lon=tl;cam.lat=tp;gp=.88;gdraw();return}gp=0;const l0=cam.lon,p0=cam.lat,dl=((tl-l0)%360+540)%360-180,t0=performance.now(),RD=950;
+const st=n=>{const k=Math.min(1,(n-t0)/RD),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.lon=l0+dl*e;cam.lat=p0+(tp-p0)*e;gdraw();if(k<1)ganim=requestAnimationFrame(st);else flyArc()};ganim=requestAnimationFrame(st)}
+wpicks.innerHTML=R.map(r=>`<button class="chip" type="button" data-id="${r.id}" aria-pressed="false">${r.tab}</button>`).join('');
+wpicks.addEventListener('click',e=>{const b=e.target.closest('button');if(b)route(b.dataset.id,true)});
+let drag=null;
+gcv.addEventListener('pointerdown',e=>{if(ganim){cancelAnimationFrame(ganim);ganim=0;gp=.88}drag={x:e.clientX,y:e.clientY,lon:cam.lon,lat:cam.lat};gcv.setPointerCapture(e.pointerId);gwrap.classList.add('dragging')});
+gcv.addEventListener('pointermove',e=>{if(!drag)return;const k=70/GR;cam.lon=drag.lon-(e.clientX-drag.x)*k;cam.lat=Math.max(-45,Math.min(70,drag.lat+(e.clientY-drag.y)*k));gdraw()});
+const endDrag=()=>{drag=null;gwrap.classList.remove('dragging')};gcv.addEventListener('pointerup',endDrag);gcv.addEventListener('pointercancel',endDrag);
+addEventListener('resize',()=>{if(cur==='world'){gsize();gdraw()}});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>gdraw());
+new MutationObserver(()=>gdraw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* cards lean toward the pointer */
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){let tc=null;const off=()=>{if(tc){tc.style.transform='';tc.classList.remove('tilt');tc=null}};
+document.addEventListener('pointermove',e=>{const el=e.target.closest('.gate,.card,.step');if(el!==tc){off();tc=el;if(tc)tc.classList.add('tilt')}if(!tc)return;const r=tc.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5,m=Math.max(2,Math.min(8,1500/Math.max(r.width,r.height)));tc.style.transform=`perspective(900px) rotateX(${(-py*m).toFixed(2)}deg) rotateY(${(px*m).toFixed(2)}deg) translateZ(8px)`});
+document.documentElement.addEventListener('pointerleave',off);addEventListener('blur',off)}
+
+/* clouds rushing past during a page change */
+const tcv=document.getElementById('tcv'),tcx=tcv.getContext('2d');let TS=null,clouds=[];
+function cloudSprite(seed,lit,shade){const w=512,h=256,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),r=rnd(seed);
+const base=h*(.68+.06*r()),cx=w*(.45+.1*r()),hw=w*(.3+.1*r()),dome=h*(.38+.14*r()),bumps=[];for(let i=0;i<4;i++)bumps.push([(r()*2-1)*.7,.15+.25*r(),.18+.15*r()]);
+const height=t=>{let v=Math.sqrt(Math.max(0,1-t*t))*.75;for(const[b,a,s]of bumps){const q=(t-b)/s;v+=a*Math.exp(-q*q)}return v};
+for(let i=0;i<240;i++){const t=((r()+r()+r())/1.5-1)*.92,ht=height(t),y=base-Math.pow(r(),.8)*ht*dome,x=cx+t*hw,rad=h*(.05+.09*r())*(.55+.6*ht),a=.16+.26*r();
+if(x-rad<2||x+rad>w-2||y-rad<2)continue;const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,`rgba(255,255,255,${a.toFixed(3)})`);gr.addColorStop(.45,`rgba(255,255,255,${(a*.6).toFixed(3)})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
+g.globalCompositeOperation='source-atop';let gr=g.createLinearGradient(0,base-dome*1.2,0,base+h*.05);gr.addColorStop(0,lit);gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,shade);g.fillStyle=gr;g.fillRect(0,0,w,h);
+g.globalCompositeOperation='destination-in';gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#000');gr.addColorStop(Math.max(0,base/h-.1),'#000');gr.addColorStop(Math.min(1,base/h+.12),'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);return c}
+function tcInit(){const d=Math.min(devicePixelRatio||1,2);tcv.width=Math.round(innerWidth*d);tcv.height=Math.round(innerHeight*d);tcx.setTransform(d,0,0,d,0,0);if(!TS)TS=[0,1,2,3,4,5].map(i=>cloudSprite(11+i*977,i%2?'rgba(255,205,190,.55)':'rgba(255,226,214,.45)',i%3?'rgba(140,128,180,.55)':'rgba(160,140,175,.5)'));const r=rnd(1+Math.floor(Math.random()*2e9));clouds=[];for(let i=0;i<44;i++)clouds.push({x:(r()*2-1)*1.8,y:-.2+r()*1.1,z:.15+r()*1.65,k:i%6,f:r()<.5})}
+function tcDraw(dt){const w=innerWidth,h=innerHeight,sc=Math.max(w,720)/1000;tcx.clearRect(0,0,w,h);for(const c of clouds){c.z-=dt*.38;if(c.z<.06)c.z+=1.74}clouds.sort((a,b)=>b.z-a.z);
+for(const c of clouds){const s=1/c.z,cw=380*s*sc,ch=cw*.5,x=w/2+c.x*s*w*.3,y=h*.5+c.y*s*h*.28;let a=Math.min(1,(1.8-c.z)/.45)*Math.min(1,(c.z-.06)/.3)*.85;a*=.18+.82*Math.min(1,Math.hypot(x-w/2,(y-h/2)*1.6)/(w*.28));if(a<=.01)continue;tcx.globalAlpha=a;if(c.f){tcx.save();tcx.translate(x,y);tcx.scale(-1,1);tcx.drawImage(TS[c.k],-cw/2,-ch/2,cw,ch);tcx.restore()}else tcx.drawImage(TS[c.k],x-cw/2,y-ch/2,cw,ch)}tcx.globalAlpha=1}
+
+/* navigation with a flight between pages */
+const WORD={home:['HOME','집으로'],about:['TAKE OFF','학과 소개'],tracks:['GATES','네 개의 트랙'],roadmap:['FLIGHT PATH','4년 항로'],world:['ABROAD','세계로'],life:['ON BOARD','학과 생활']};
+const views=[...document.querySelectorAll('.view')].map(v=>v.id);
+const tr=document.getElementById('trans'),tw=document.getElementById('tword'),tpl=document.getElementById('tplane'),tline=document.getElementById('tline');
+let cur=null,busy=false;
+function show(id){views.forEach(v=>document.getElementById(v).classList.toggle('on',v===id));document.body.classList.toggle('at-home',id==='home');scrollTo(0,0);cur=id;if(id==='roadmap')year(0,false),setTimeout(()=>year(0,true),RM?0:200);if(id==='world'){gsize();route('sg',true)}}
+function go(id,anim){if(!views.includes(id))id='home';if(id===cur)return;closeMenu();if(!anim||RM||busy){document.body.style.setProperty('--rd','0s');show(id);if(id==='roadmap'){rcur=0;year(0,true)}return}busy=true;const w=WORD[id];tw.innerHTML=`${w[0]}<small>${w[1]}</small>`;const TL=tline.getTotalLength();tline.style.strokeDasharray=TL;
+tcInit();document.body.style.setProperty('--rd','.5s');tr.classList.add('on');const t0=performance.now();let tp0=t0;const D=2400,sc=Math.max(innerWidth/1000,innerHeight/600),pv=V()*D/1000/(TL*sc),p0=.5-pv/2;
+const st=n=>{const k=Math.min(1,(n-t0)/D),dt=Math.min(.05,(n-tp0)/1000);tp0=n;tcDraw(dt);tw.style.transform=`scale(${(.9+.16*k).toFixed(3)})`;tr.style.opacity=k<.18?k/.18:k>.82?(1-k)/.18:1;const p=p0+pv*k;const pt=tline.getPointAtLength(TL*p),pt2=tline.getPointAtLength(Math.min(TL,TL*p+3));tpl.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*57.3})`);tline.style.strokeDashoffset=TL*(1-p);if(k>.5&&cur!==id){if(id==='roadmap')rcur=0;show(id)}if(k<1)requestAnimationFrame(st);else{tr.classList.remove('on');tr.style.opacity=0;busy=false}};requestAnimationFrame(st)}
+const fromHash=()=>(location.hash||'#home').slice(1);
+addEventListener('hashchange',()=>go(fromHash(),true));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').slice(1)===cur&&cur){e.preventDefault();closeMenu()}});
+const menu=document.getElementById('menu'),ob=document.getElementById('openmenu');
+function closeMenu(){menu.classList.remove('on');ob.setAttribute('aria-expanded','false')}
+ob.addEventListener('click',()=>{menu.classList.add('on');ob.setAttribute('aria-expanded','true');menu.querySelector('a').focus()});
+document.getElementById('closemenu').addEventListener('click',()=>{closeMenu();ob.focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){closeMenu();ob.focus()}});
+go(fromHash(),false);
+}
+</script>
+</body>
+</html>
