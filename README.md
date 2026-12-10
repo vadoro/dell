@@ -6,3 +6,4 @@
 - `index.html` 한 파일로 된 정적 사이트입니다. 브라우저로 바로 열 수 있습니다.
 - 첫 화면 사진: Sotirios T. Kokkinos, [Unsplash](https://unsplash.com/photos/XE8WNorcEdE) (Unsplash 라이선스)
 - 교과과정은 2027학년도 확정안 기준입니다.
+- `media/`: 기내 상영 영상 「ENGLISH QUEST: 한림 아일랜드」(720p, 2분 45초)와 표지·자막. 목소리는 합성 음성, 음악·효과음은 직접 합성한 오리지널입니다.
