@@ -7,6 +7,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#5d6396">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K0GYL4PW37"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-K0GYL4PW37',{send_page_view:false});</script>
 <title>DELL 영어영문학과</title>
 <meta name="claude:search" content="대학 영어영문학과(DELL) 웹사이트. 노을빛 비행기 날개와 구름바다 사진 위에 학과 모토를 두고, 가장자리 메뉴를 누르면 비행기가 화면을 가로질러 날며 다음 쪽으로 넘어간다. 트랙 게이트, 4년 비행 경로, 해외 답사와 교환학생 항로 지도, 학과 생활을 담은 동적인 원페이지 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -272,7 +274,7 @@ h3{font-size:20px;margin:0 0 8px;line-height:1.3}
 <div><h3>당신의 항로가 궁금하다면</h3><p class="muted">트랙이나 진로가 고민되면 언제든 지도교수 연구실 문을 두드려 주세요.</p>
 <div class="card" style="margin:14px 0"><div class="muted">행정실</div><span class="big" style="font-size:34px;white-space:nowrap">033-248-1530</span></div>
 <a class="btn" href="https://cec.hallym.ac.kr/sites/dell/index.do">학과 홈페이지 ↗</a>
-<p class="muted" style="margin-top:22px">DELL · Department of English Language and Literature.<br>교과과정은 2027학년도 확정안입니다.<br>첫 화면 사진: Sotirios T. Kokkinos, Unsplash 라이선스.</p></div>
+<p class="muted" style="margin-top:22px">DELL · Department of English Language and Literature.<br>교과과정은 2027학년도 확정안입니다.<br>첫 화면 사진: Sotirios T. Kokkinos, Unsplash 라이선스.<br>방문 통계를 위해 Google Analytics(쿠키)를 사용합니다. 개인을 식별하는 정보는 모으지 않습니다.</p></div>
 </div>
 <div class="ife" aria-labelledby="ifeh">
 <p class="kick">IN-FLIGHT · 기내 상영</p>
@@ -436,7 +438,7 @@ const WORD={home:['HOME','집으로'],about:['TAKE OFF','학과 소개'],tracks:
 const views=[...document.querySelectorAll('.view')].map(v=>v.id);
 const tr=document.getElementById('trans'),tw=document.getElementById('tword'),tpl=document.getElementById('tplane'),tline=document.getElementById('tline');
 let cur=null,busy=false;
-function show(id){views.forEach(v=>document.getElementById(v).classList.toggle('on',v===id));document.body.classList.toggle('at-home',id==='home');scrollTo(0,0);cur=id;if(id==='roadmap')year(0,false),setTimeout(()=>year(0,true),RM?0:200);if(id==='world'){gsize();route('sg',true)}}
+function show(id){views.forEach(v=>document.getElementById(v).classList.toggle('on',v===id));document.body.classList.toggle('at-home',id==='home');scrollTo(0,0);cur=id;gtag('event','page_view',{page_title:'DELL · '+id.toUpperCase(),page_location:location.origin+location.pathname+'#'+id});if(id==='roadmap')year(0,false),setTimeout(()=>year(0,true),RM?0:200);if(id==='world'){gsize();route('sg',true)}}
 function go(id,anim){if(!views.includes(id))id='home';if(id===cur)return;closeMenu();if(!anim||RM||busy){document.body.style.setProperty('--rd','0s');show(id);if(id==='roadmap'){rcur=0;year(0,true)}return}busy=true;const w=WORD[id];tw.innerHTML=`${w[0]}<small>${w[1]}</small>`;const TL=tline.getTotalLength();tline.style.strokeDasharray=TL;
 tcInit();document.body.style.setProperty('--rd','.5s');tr.classList.add('on');const t0=performance.now();let tp0=t0;const D=2400,sc=Math.max(innerWidth/1000,innerHeight/600),pv=V()*D/1000/(TL*sc),p0=.5-pv/2;
 const st=n=>{const k=Math.min(1,(n-t0)/D),dt=Math.min(.05,(n-tp0)/1000);tp0=n;tcDraw(dt);tw.style.transform=`scale(${(.9+.16*k).toFixed(3)})`;tr.style.opacity=k<.18?k/.18:k>.82?(1-k)/.18:1;const p=p0+pv*k;const pt=tline.getPointAtLength(TL*p),pt2=tline.getPointAtLength(Math.min(TL,TL*p+3));tpl.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*57.3})`);tline.style.strokeDashoffset=TL*(1-p);if(k>.5&&cur!==id){if(id==='roadmap')rcur=0;show(id)}if(k<1)requestAnimationFrame(st);else{tr.classList.remove('on');tr.style.opacity=0;busy=false}};requestAnimationFrame(st)}
@@ -449,6 +451,7 @@ ob.addEventListener('click',()=>{menu.classList.add('on');ob.setAttribute('aria-
 document.getElementById('closemenu').addEventListener('click',()=>{closeMenu();ob.focus()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){closeMenu();ob.focus()}});
 go(fromHash(),false);
+{const v=document.querySelector('.ife video');if(v){let st=0;v.addEventListener('play',()=>{if(!st){st=1;gtag('event','video_start',{video_title:'ENGLISH QUEST'})}});v.addEventListener('ended',()=>gtag('event','video_complete',{video_title:'ENGLISH QUEST'}))}}
 }
 </script>
 </body>
